@@ -1,4 +1,5 @@
-![Interface du jeu Puissance 4](assets/capture-jeu.png)
+![Interface du jeu Puissance 4](assets/capture-jeu.PNG)
+
 # P4++ — Puissance 4 avec intelligence artificielle
 
 P4++ est une application de Puissance 4 développée en Python avec une interface graphique Tkinter. Le joueur humain affronte une intelligence artificielle qui choisit ses coups à l’aide de l’algorithme MinMax avec élagage alpha-bêta.
