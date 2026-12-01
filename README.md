@@ -1,77 +1,93 @@
-![Interface du jeu Puissance 4](assets/capture-jeu.PNG)
 
 # P4++ — Puissance 4 avec intelligence artificielle
 
-P4++ est une application de Puissance 4 développée en Python avec une interface graphique Tkinter. Le joueur humain affronte une intelligence artificielle qui choisit ses coups à l’aide de l’algorithme MinMax avec élagage alpha-bêta.
+![Interface du jeu Puissance 4](assets/capture-jeu.PNG)
+
+## Présentation
+
+P4++ est un projet académique réalisé dans le cadre de la mise en pratique des enseignements de Génie logiciel, Interfaces Homme-Machine (IHM) et Algorithmique.
+
+L'objectif était de concevoir et développer une application de Puissance 4 en Python, dotée d'une interface graphique avec Tkinter et d'une intelligence artificielle basée sur l'algorithme Minimax.
+
+Ce projet nous a permis de travailler sur la conception logicielle, la séparation des responsabilités entre les différents modules, la création d'une interface utilisateur et l'implémentation d'un algorithme de recherche de coups.
 
 ## Fonctionnalités
 
-- Interface graphique réalisée avec Tkinter.
-- Partie joueur contre ordinateur.
-- Choix des dimensions du plateau : de 4 à 10 lignes et de 4 à 10 colonnes.
-- Choix du nombre de pions à aligner pour gagner (au minimum 3).
-- Choix du premier joueur : humain ou ordinateur.
-- Trois niveaux de difficulté de l’IA, associés aux profondeurs de recherche 1, 3 et 5.
-- Détection des alignements horizontaux, verticaux et diagonaux.
+- Jeu contre une intelligence artificielle.
+- Configuration de la taille du plateau (de 4 à 10 lignes et colonnes).
+- Choix du nombre de pions à aligner pour gagner.
+- Trois niveaux de difficulté pour l'IA.
+- Choix du joueur qui commence.
+- Détection des victoires horizontales, verticales et diagonales.
+- Gestion des égalités.
 - Annulation et rétablissement des coups (Undo/Redo).
 
-## Technologies
+## Intelligence artificielle
 
-- **Python 3**
-- **Tkinter** pour l’interface graphique
-- Bibliothèque standard Python (`math`, `random`, `typing`)
+L'adversaire informatique repose sur l'algorithme **Minimax**, associé à l'élagage **Alpha-Bêta**.
 
-Aucune dépendance Python externe n’est utilisée par les fichiers du projet. Tkinter doit toutefois être disponible dans l’installation de Python.
+L'algorithme explore les coups possibles en alternant deux phases :
+- Maximisation du score pour l'ordinateur.
+- Minimisation du score pour anticiper les réponses de l'adversaire.
 
-## Organisation des fichiers
+Une fonction heuristique évalue les positions à partir de plusieurs critères :
+- Le contrôle de la colonne centrale.
+- Les alignements horizontaux.
+- Le nombre de pions et de cases libres dans les fenêtres analysées.
+- Les possibilités offensives et les menaces adverses.
+
+Les niveaux de difficulté correspondent à différentes profondeurs de recherche :
+
+| Niveau | Profondeur |
+|---|---:|
+| Facile | 1 |
+| Moyen | 3 |
+| Difficile | 5 |
+
+## Architecture du projet
+
+Le code est organisé en cinq modules Python :
 
 | Fichier | Rôle |
 |---|---|
-| `main_application-project.py` | Point d’entrée et coordination entre l’interface, le modèle et l’IA |
-| `vue.py` | Construction des écrans et affichage du plateau avec Tkinter |
-| `modele.py` | État du jeu, coups, règles, victoire, annulation et rétablissement |
-| `ia.py` | Évaluation des positions et recherche MinMax avec élagage alpha-bêta |
-| `constantes.py` | Paramètres par défaut, niveaux de difficulté, identifiants et couleurs |
+| `main_application-project.py` | Point d'entrée et coordination du déroulement du jeu |
+| `vue.py` | Création de l'interface graphique avec Tkinter |
+| `modele.py` | Gestion du plateau, des règles, des coups et des historiques |
+| `ia.py` | Algorithme Minimax et évaluation des positions |
+| `constantes.py` | Paramètres du jeu, identifiants des joueurs et couleurs |
 
-## Prérequis
+Cette séparation permet de distinguer la logique métier, la présentation graphique et la prise de décision de l'IA.
+
+## Technologies utilisées
+
+- **Python** : développement de l'application et logique du jeu.
+- **Tkinter** : interface graphique.
+- **Minimax** : exploration des possibilités de jeu.
+- **Élagage Alpha-Bêta** : réduction du nombre de branches explorées.
+- **Git et GitHub** : gestion de versions et hébergement du code.
+
+## Installation et lancement
+
+### Prérequis
 
 - Python 3 installé.
-- Tkinter disponible.
+- Tkinter disponible dans l'installation Python.
 
-Sous Windows, Tkinter est généralement inclus avec l’installation standard de Python. Pour vérifier que Python est accessible, ouvrir un terminal et exécuter :
+### Récupérer le projet
 
 ```bash
-python --version
+git clone https://github.com/demblkadidiatou-eng/P4-Plus-Plus.git
+cd P4-Plus-Plus
 ```
 
-## Lancer l’application
-
-1. Télécharger ou cloner le dépôt.
-2. Ouvrir un terminal dans le dossier du projet.
-3. Lancer la commande :
+### Lancer l'application
 
 ```bash
 python main_application-project.py
 ```
 
-Si la commande `python` n’est pas reconnue sous Windows, essayer :
-
-```bash
-py main_application-project.py
-```
-
-## Fonctionnement de l’intelligence artificielle
-
-L’IA utilise MinMax pour explorer les coups possibles en alternant les tours de l’ordinateur et du joueur humain. L’élagage alpha-bêta permet d’interrompre l’exploration de branches qui ne peuvent pas améliorer le résultat recherché.
-
-L’évaluation des positions prend notamment en compte le contrôle de la colonne centrale et des fenêtres horizontales. Les niveaux de difficulté déterminent la profondeur de recherche :
-
-- **Facile** : profondeur 1
-- **Moyen** : profondeur 3
-- **Difficile** : profondeur 5
-
 ## Auteurs
 
-- **Mamadou LY**
-- **Kadidiatou DEMBELE**
+**Kadidiatou DEMBELE** et **Mamadou LY**
+
 
